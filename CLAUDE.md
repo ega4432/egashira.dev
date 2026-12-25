@@ -25,7 +25,7 @@ pre-commit フック（husky + lint-staged、`.lintstagedrc.js` 参照）はス�
 
 ### コンテンツパイプライン（Notion → Markdown → Astro）
 
-1. `.github/workflows/import.yaml` はスケジュール実行（3時間ごと）および手動実行に対応している。`npm run archive-images`（`scripts/archive-images.mjs` により Notion の画像を Imgur に再ホスト）を呼んだ後、外部アクション `ega4432/notion-to-markdown-action` を使って Notion のページを `src/content/blog/*.md` にエクスポートし、フロントマターの `slug:` キーを削除し、`draft: true` のファイルを削除した上で、結果を自動コミット・プッシュする。
+1. `.github/workflows/import.yaml` はスケジュール実行（3時間ごと）および手動実行に対応している。`npm run archive-images`（`scripts/archive-images.mjs` により Notion の画像を Imgur に再ホスト）を呼んだ後、`npm run import-notion`（`scripts/import-notion.mjs`）で Notion のページを `src/content/blog/*.md` にエクスポートし、フロントマターの `slug:` キーを削除し、`draft: true` のファイルを削除した上で、結果を自動コミット・プッシュする。
 2. Astro のコンテンツコレクションは `src/content.config.ts` で定義されており、`src/content/blog` と `src/content/page` に対して `glob()` ローダーを使用し、`src/content/schemes.ts` の Zod スキーマ（`blogScheme`、`pageScheme`）でバリデーションされる。
 3. `src/lib/blog.ts` は `blog` コレクションに対する読み取り用 API である。`getBlogs()`（下書きを除外し日付降順でソート）、`getTags()`（タグの出現数を集計。大文字小文字を無視して重複除去しつつ最初に出現した表記を保持）、`getRelatedBlogs()`（共通タグ数でスコアリングして関連記事を返す）。
 4. ローカルで手動執筆する場合は `npm run new`（`scripts/new-post.ts`）を使う。これは `blogScheme` に合致するフロントマターのみのひな形を書き出す。
