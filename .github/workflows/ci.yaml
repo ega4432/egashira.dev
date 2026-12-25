@@ -5,7 +5,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # NOTE: 現在の Playwright は ubuntu-latest (26.04) に未対応のため固定する
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
