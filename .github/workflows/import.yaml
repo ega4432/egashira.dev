@@ -33,8 +33,11 @@ jobs:
           IMGUR_REFRESH_TOKEN: ${{ secrets.IMGUR_REFRESH_TOKEN }}
 
       - if: success()
-        run: npm run import-notion
+        uses: ega4432/notion-to-markdown-action@2e93f085046057eb1a6baf9212519198c9a5556c # PR #351 の動作確認用。リリース後に v0 へ戻す
         id: import
+        with:
+          output_path: "./src/content/blog"
+          filename_property: "slug"
         env:
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
