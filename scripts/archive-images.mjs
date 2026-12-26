@@ -1,6 +1,7 @@
 import { Client } from "@notionhq/client";
 import axios from "axios";
 import qs from "qs";
+import { queryLatestPages } from "./notion.mjs";
 
 const {
   NOTION_API_KEY: auth,
@@ -19,17 +20,9 @@ const axiosInstance = axios.create({
 });
 
 const getLatestPages = async (id) => {
-  const { results } = await client.databases.query({
-    database_id: id,
-    filter: {
-      timestamp: "last_edited_time",
-      last_edited_time: {
-        past_week: {}
-      }
-    }
-  });
+  const pages = await queryLatestPages(client, id);
 
-  return results.filter((page) => !page.archived).map((page) => page.id);
+  return pages.filter((page) => !page.archived).map((page) => page.id);
 };
 
 const getImageBlocks = async (id) => {
