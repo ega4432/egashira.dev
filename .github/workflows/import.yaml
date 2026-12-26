@@ -33,7 +33,7 @@ jobs:
           IMGUR_REFRESH_TOKEN: ${{ secrets.IMGUR_REFRESH_TOKEN }}
 
       - if: success()
-        uses: ega4432/notion-to-markdown-action@2e93f085046057eb1a6baf9212519198c9a5556c # PR #351 の動作確認用。リリース後に v0 へ戻す
+        uses: ega4432/notion-to-markdown-action@v0
         id: import
         with:
           output_path: "./src/content/blog"
