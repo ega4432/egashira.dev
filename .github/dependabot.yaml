@@ -6,6 +6,13 @@ updates:
       interval: weekly
     reviewers:
       - "ega4432"
+    groups:
+      # major は個別 PR のままにして手動で確認する
+      actions-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: npm
     directory: /
@@ -13,3 +20,15 @@ updates:
       interval: weekly
     reviewers:
       - "ega4432"
+    groups:
+      # major は個別 PR のままにして手動で確認する
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+      npm-security:
+        applies-to: security-updates
+        update-types:
+          - minor
+          - patch
