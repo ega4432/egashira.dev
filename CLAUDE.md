@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## コマンド
 
 - `npm run dev` — ローカル開発サーバーを起動する（Astro のデフォルトである `localhost:4321`。）
-- `npm run build` — `astro check && tsc --noEmit && playwright install chromium && astro build` を実行する。これが正しさを担保する一連のチェックであり、変更が完了したとみなす前に必ず実行すること
+- `npm run build` — `playwright install chromium && astro check && tsc --noEmit && astro build` を実行する。これが正しさを担保する一連のチェックであり、変更が完了したとみなす前に必ず実行すること
 - `npm run preview` — 本番ビルドをローカルでプレビューする
 - `npm run eslint` / `npm run eslint:fix` — `./src` を対象に警告ゼロを条件として lint する
 - `npm run prettier` / `npm run prettier:fix` — リポジトリ全体のフォーマットをチェック／修正する
