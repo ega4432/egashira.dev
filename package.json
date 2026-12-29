@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "playwright install chromium astro check && tsc --noEmit && playwright install chromium && astro buildastro check && tsc --noEmit && playwright install chromium && astro build astro check astro check && tsc --noEmit && playwright install chromium && astro buildastro check && tsc --noEmit && playwright install chromium && astro build tsc --noEmit astro check && tsc --noEmit && playwright install chromium && astro buildastro check && tsc --noEmit && playwright install chromium && astro build astro build",
+    "build": "playwright install chromium && astro check && tsc --noEmit && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "prepare": "husky",
