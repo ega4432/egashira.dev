@@ -18,12 +18,24 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # 個別 PR が上限（既定 5 件）に達して、グループの PR が作られなくなるのを防ぐ
+    open-pull-requests-limit: 10
     reviewers:
       - "ega4432"
     groups:
       # major は個別 PR のままにして手動で確認する
       npm-minor-patch:
         applies-to: version-updates
+        # 0.x は minor でも破壊的変更を含みうるため、個別 PR にする
+        exclude-patterns:
+          - "@astrojs/check"
+          - "@tailwindcss/typography"
+          - "@types/sharp"
+          - prettier-plugin-astro
+          - prettier-plugin-tailwindcss
+          - rehype-pretty-code
+          - satori
+          - sharp
         update-types:
           - minor
           - patch

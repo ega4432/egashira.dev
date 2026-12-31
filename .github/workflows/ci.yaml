@@ -48,9 +48,23 @@ jobs:
           github-token: ${{ steps.my_app.outputs.token }}
         id: metadata
 
-      # NOTE: major は手動で確認する。build 後に push された commit はマージしない
+      # NOTE: major と 0.x の minor は手動で確認する。判定できない更新もマージしない
+      - name: Check update types
+        run: |
+          auto_merge=$(jq -r '
+            length > 0 and all(.[];
+              .updateType == "version-update:semver-patch"
+              or (.updateType == "version-update:semver-minor"
+                and (.newVersion | tostring | test("^v?[1-9]"))))
+          ' <<< "$DEPENDENCIES")
+          echo "auto_merge=$auto_merge" | tee -a "$GITHUB_OUTPUT"
+        env:
+          DEPENDENCIES: ${{ steps.metadata.outputs.updated-dependencies-json }}
+        id: check
+
+      # NOTE: build 後に push された commit はマージしない
       - name: Merge
-        if: ${{ contains(fromJSON('["version-update:semver-patch", "version-update:semver-minor"]'), steps.metadata.outputs.update-type) }}
+        if: ${{ steps.check.outputs.auto_merge == 'true' }}
         run: gh pr merge --merge --match-head-commit "$HEAD_SHA" "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}

@@ -1,3 +1,6 @@
 dist/
 node_modules/
 .astro/
+
+# 整形するとコードブロックの先頭に空行が入り、記事の表示が変わるため除外する
+src/content/blog/getting-started-argocd.md
